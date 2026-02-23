@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PEFECTO MINERAL WATER - Connexion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="white-bg">
+    <div class="auth-container">
+        <!-- Logo et titre -->
+        <div class="auth-logo">
+            <img src="images/logo.jpeg" alt="PEFECTO MINERAL WATER">
+            <h1 style="color: #2c3e50;">PEFECTO</h1>
+            <p style="color: #7f8c8d;">MINERAL WATER</p>
+        </div>
+
+        <!-- Boutons de sélection -->
+        <div class="auth-selector">
+            <button class="select-btn client-btn" onclick="showClientForm()">
+                <i class="fas fa-user"></i>
+                <span>Espace Client</span>
+            </button>
+            <button class="select-btn admin-btn" onclick="showAdminForm()">
+                <i class="fas fa-user-tie"></i>
+                <span>Espace Administrateur</span>
+            </button>
+        </div>
+
+        <!-- Formulaire Client (caché par défaut) -->
+        <div id="clientForm" class="auth-form" style="display: none;">
+            <div class="form-header blue-bg">
+                <h2><i class="fas fa-user"></i> Connexion Client</h2>
+                <button class="close-btn" onclick="hideForms()">×</button>
+            </div>
+            <form onsubmit="loginClient(event)">
+                <div class="form-group">
+                    <label><i class="fas fa-phone-alt"></i> Numéro de téléphone</label>
+                    <input type="tel" id="clientPhone" placeholder="06XXXXXXXX" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Mot de passe</label>
+                    <input type="password" id="clientPassword" value="0000" readonly>
+                </div>
+                <div class="info-message">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Mot de passe par défaut : 0000</span>
+                </div>
+                <button type="submit" class="submit-btn blue-bg">
+                    <i class="fas fa-sign-in-alt"></i> Se connecter
+                </button>
+            </form>
+            <div class="form-footer">
+                <div class="feature">
+                    <i class="fas fa-truck" style="color: #3498db;"></i>
+                    <span>Livraison gratuite</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-credit-card" style="color: #f1c40f;"></i>
+                    <span>Paiement multiple</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-clock" style="color: #27ae60;"></i>
+                    <span>Suivi en temps réel</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulaire Admin (caché par défaut) -->
+        <div id="adminForm" class="auth-form" style="display: none;">
+            <div class="form-header yellow-bg">
+                <h2><i class="fas fa-user-tie"></i> Connexion Administrateur</h2>
+                <button class="close-btn" onclick="hideForms()">×</button>
+            </div>
+            <form onsubmit="loginAdmin(event)">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Identifiant</label>
+                    <input type="text" id="adminUser" placeholder="admin" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Mot de passe</label>
+                    <input type="password" id="adminPass" placeholder="********" required>
+                </div>
+                <div class="info-message">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Identifiants : admin / admin123</span>
+                </div>
+                <button type="submit" class="submit-btn yellow-bg">
+                    <i class="fas fa-sign-in-alt"></i> Se connecter
+                </button>
+            </form>
+            <div class="form-footer">
+                <div class="feature">
+                    <i class="fas fa-chart-line" style="color: #3498db;"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-boxes" style="color: #f1c40f;"></i>
+                    <span>Gestion stocks</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-credit-card" style="color: #27ae60;"></i>
+                    <span>Suivi créances</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pied de page -->
+    <div class="footer" style="color: #95a5a6;">
+        <p>&copy; 2026 PEFECTO MINERAL WATER - Tous droits réservés</p>
+    </div>
+
+    <!-- Zone de notification -->
+    <div id="notificationArea" class="notification"></div>
+
+    <script>
+        function showClientForm() {
+            document.getElementById('clientForm').style.display = 'block';
+            document.getElementById('adminForm').style.display = 'none';
+        }
+        function showAdminForm() {
+            document.getElementById('adminForm').style.display = 'block';
+            document.getElementById('clientForm').style.display = 'none';
+        }
+        function hideForms() {
+            document.getElementById('clientForm').style.display = 'none';
+            document.getElementById('adminForm').style.display = 'none';
+        }
+    </script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

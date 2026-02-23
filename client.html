@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PEFECTO - Espace Client</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Barre latérale -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="images/logo.jpeg" alt="PEFECTO">
+                <h2>PEFECTO</h2>
+                <p>MINERAL WATER</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="active" onclick="showPage('dashboard')">
+                    <i class="fas fa-home"></i>
+                    <span>Tableau de bord</span>
+                </a>
+                <a href="#" onclick="showPage('commander')">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Commander</span>
+                </a>
+                <a href="#" onclick="showPage('historique')">
+                    <i class="fas fa-history"></i>
+                    <span>Historique</span>
+                </a>
+                <a href="#" onclick="showPage('profil')">
+                    <i class="fas fa-user"></i>
+                    <span>Mon profil</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info" id="userInfo">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="clientPhone"></span>
+                </div>
+                <button class="logout-btn" onclick="showLogoutConfirm()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Déconnexion</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Contenu principal -->
+        <main class="main-content">
+            <!-- Page Tableau de bord -->
+            <div id="dashboard-page" class="page active">
+                <div class="page-header">
+                    <h1>Tableau de bord</h1>
+                    <div class="header-date">
+                        <i class="fas fa-calendar"></i>
+                        <span id="currentDate"></span>
+                    </div>
+                </div>
+
+                <!-- Cartes de statistiques -->
+                <div class="stats-grid">
+                    <div class="stat-card blue">
+                        <i class="fas fa-shopping-bag"></i>
+                        <div class="stat-info">
+                            <span class="stat-label">Commandes totales</span>
+                            <span class="stat-value" id="totalCommandes">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card yellow">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <div class="stat-info">
+                            <span class="stat-label">Total dépensé</span>
+                            <span class="stat-value" id="totalDepense">0 FCFA</span>
+                        </div>
+                    </div>
+                    <div class="stat-card blue">
+                        <i class="fas fa-credit-card"></i>
+                        <div class="stat-info">
+                            <span class="stat-label">Crédit en cours</span>
+                            <span class="stat-value" id="creditEnCours">0 FCFA</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produits populaires -->
+                <div class="section-title">
+                    <h2>Nos produits</h2>
+                    <button class="view-all" onclick="showPage('commander')">Voir tout</button>
+                </div>
+
+                <div class="products-preview">
+                    <div class="preview-card blue">
+                        <img src="images/bouteille.png" alt="Bouteille 20L">
+                        <h3>Bouteille 20L</h3>
+                        <p class="price">2000 FCFA</p>
+                        <button class="quick-order" onclick="quickOrder('bouteille', 'Bouteille 20L', 500, 'blue')">
+                            <i class="fas fa-shopping-cart"></i>
+                        </button>
+                    </div>
+                    <div class="preview-card yellow">
+                        <img src="images/sachet-jaune.png" alt="Sachets Jaunes">
+                        <h3>Sachets Jaunes</h3>
+                        <p class="price">100 FCFA</p>
+                        <button class="quick-order" onclick="quickOrder('jaune', 'Sachets Jaunes', 100, 'yellow')">
+                            <i class="fas fa-shopping-cart"></i>
+                        </button>
+                    </div>
+                    <div class="preview-card blue">
+                        <img src="images/sachet-bleu.png" alt="Sachets Bleus">
+                        <h3>Sachets Bleus</h3>
+                        <p class="price">100 FCFA</p>
+                        <button class="quick-order" onclick="quickOrder('bleu', 'Sachets Bleus', 100, 'blue')">
+                            <i class="fas fa-shopping-cart"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dernières commandes -->
+                <div class="section-title">
+                    <h2>Dernières commandes</h2>
+                </div>
+                <div class="recent-orders" id="recentOrders"></div>
+            </div>
+
+            <!-- Page Commander -->
+            <div id="commander-page" class="page">
+                <div class="page-header">
+                    <h1>Passer une commande</h1>
+                </div>
+
+                <div class="products-grid">
+                    <div class="product-card blue">
+                        <div class="product-badge">Populaire</div>
+                        <img src="images/bouteille.png" alt="Bouteille 20L">
+                        <h3>Bouteille 20L</h3>
+                        <p class="product-price">2000 FCFA</p>
+                        <p class="product-desc">Eau pure et fraîche, idéale pour la maison</p>
+                        <button class="order-btn" onclick="openOrderModal('bouteille', 'Bouteille 20L', 2000, 'images/bouteille-20l.png', 'blue')">
+                            <i class="fas fa-shopping-cart"></i> Commander
+                        </button>
+                    </div>
+
+                    <div class="product-card yellow">
+                        <div class="product-badge">Économique</div>
+                        <img src="images/sachet-jaune.png" alt="Sachets Jaunes">
+                        <h3>Sachets Jaunes</h3>
+                        <p class="product-price">100 FCFA</p>
+                        <p class="product-desc">Format pratique pour la consommation quotidienne</p>
+                        <button class="order-btn yellow-btn" onclick="openOrderModal('jaune', 'Sachets Jaunes', 100, 'images/sachet-jaune.png', 'yellow')">
+                            <i class="fas fa-shopping-cart"></i> Commander
+                        </button>
+                    </div>
+
+                    <div class="product-card blue">
+                        <div class="product-badge">Minérale</div>
+                        <img src="images/sachet-bleu.png" alt="Sachets Bleus">
+                        <h3>Sachets Bleus</h3>
+                        <p class="product-price">100 FCFA</p>
+                        <p class="product-desc">Eau minérale naturelle en sachets individuels</p>
+                        <button class="order-btn" onclick="openOrderModal('bleu', 'Sachets Bleus', 100, 'images/sachet-bleu.png', 'blue')">
+                            <i class="fas fa-shopping-cart"></i> Commander
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page Historique -->
+            <div id="historique-page" class="page">
+                <div class="page-header">
+                    <h1>Historique des commandes</h1>
+                    <select id="historyFilter" class="filter-select" onchange="filterHistory()">
+                        <option value="all">Toutes les commandes</option>
+                        <option value="confirmed">Confirmées</option>
+                        <option value="pending">En attente</option>
+                        <option value="credit">À crédit</option>
+                    </select>
+                </div>
+
+                <div class="history-list" id="historyList"></div>
+            </div>
+
+            <!-- Page Profil -->
+            <div id="profil-page" class="page">
+                <div class="page-header">
+                    <h1>Mon profil</h1>
+                </div>
+
+                <div class="profile-card">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    
+                    <div class="profile-info">
+                        <div class="info-group">
+                            <label>Numéro de téléphone</label>
+                            <p id="profilePhone"></p>
+                        </div>
+                        <div class="info-group">
+                            <label>Date d'inscription</label>
+                            <p id="profileDate"></p>
+                        </div>
+                        <div class="info-group">
+                            <label>Total commandes</label>
+                            <p id="profileTotalCmd">0</p>
+                        </div>
+                        <div class="info-group">
+                            <label>Total dépensé</label>
+                            <p id="profileTotalDep">0 FCFA</p>
+                        </div>
+                        <div class="info-group">
+                            <label>Crédit actuel</label>
+                            <p id="profileCredit">0 FCFA</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de commande -->
+    <div id="orderModal" class="modal"></div>
+
+    <!-- Modal de confirmation -->
+    <div id="confirmModal" class="modal"></div>
+
+    <!-- Modal de succès -->
+    <div id="successModal" class="modal"></div>
+
+    <!-- Modal de confirmation déconnexion -->
+    <div id="logoutModal" class="modal"></div>
+
+    <!-- Zone de notification -->
+    <div id="notificationArea" class="notification"></div>
+
+    <script src="js/client.js"></script>
+</body>
+</html>
